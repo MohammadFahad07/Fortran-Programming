@@ -1,0 +1,28 @@
+make
+./convection8
+
+
+# Case 1: Pr = 0.001
+sed -i 's/Pr\s*=.*/Pr = 0.001/' params.nml
+./convection8
+mv output_conv8.bin output_Pr0.001.bin
+
+# Case 2: Pr = 0.1
+sed -i 's/Pr\s*=.*/Pr = 0.1/' params.nml
+./convection8
+mv output_conv8.bin output_Pr0.1.bin
+
+# Case 3: Pr = 1.0
+sed -i 's/Pr\s*=.*/Pr = 1.0/' params.nml
+./convection8
+mv output_conv8.bin output_Pr1.0.bin
+
+# Case 4: Pr = 10.0
+sed -i 's/Pr\s*=.*/Pr = 10.0/' params.nml
+./convection8
+mv output_conv8.bin output_Pr10.0.bin
+
+# Check all files exist
+ls -lh output_Pr*.bin
+
+python plot.py
